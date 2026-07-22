@@ -1,76 +1,22 @@
 /* ==========================================================
    Birthday Bliss
-   JavaScript Part-1
+   Version 3.1 - Clean Stable Build
+   Author: Jagdish Deshmukh
 ========================================================== */
 
 // ==========================================================
 // Dynamic Name
 // ==========================================================
 
-// Default Name
 const personName = "Friend";
-
-// Set Name
 document.getElementById("personName").textContent = personName;
 
 
 // ==========================================================
-// Welcome Button
+// Elements
 // ==========================================================
 
 const startBtn = document.getElementById("startBtn");
-
-startBtn.addEventListener("click", startCelebration);
-
-
-// ==========================================================
-// Function
-// ==========================================================
-
-function startCelebration(){
-
-    startBtn.innerHTML =
-    `<i class="fa-solid fa-spinner fa-spin"></i> Loading...`;
-
-    startBtn.disabled = true;
-
-    setTimeout(()=>{
-
-        alert(
-`🎉 Welcome to Birthday Bliss!
-
-Next Version will include:
-
-🎵 Music
-
-🎂 Cake
-
-🎊 Confetti
-
-🎆 Fireworks
-
-Let's Celebrate!`
-        );
-
-        startBtn.innerHTML =
-        `Begin Celebration <i class="fa-solid fa-arrow-right"></i>`;
-
-        startBtn.disabled = false;
-
-    },1800);
-
-}
-
-
-// ==========================================================
-// Console Message
-// ==========================================================
-
-console.log("Birthday Bliss Loaded Successfully ❤️");
-
-/* ==========================================
-   MUSIC MODAL
-========================================== */
 
 const musicModal = document.getElementById("musicModal");
 
@@ -78,78 +24,84 @@ const playMusicBtn = document.getElementById("playMusicBtn");
 
 const skipMusicBtn = document.getElementById("skipMusicBtn");
 
-function startCelebration(){
+const cakeSection = document.getElementById("cakeSection");
+
+const blowBtn = document.getElementById("blowBtn");
+
+const flames = document.querySelectorAll(".flame");
+
+const welcomeContainer = document.querySelector(".container");
+
+
+// ==========================================================
+// Start Celebration
+// ==========================================================
+
+startBtn.addEventListener("click", startCelebration);
+
+function startCelebration() {
 
     startBtn.innerHTML =
-    `<i class="fa-solid fa-spinner fa-spin"></i> Loading...`;
+        `<i class="fa-solid fa-spinner fa-spin"></i> Loading...`;
 
     startBtn.disabled = true;
 
-    setTimeout(()=>{
+    setTimeout(() => {
 
-        musicModal.style.display="flex";
+        musicModal.style.display = "flex";
 
         startBtn.innerHTML =
-        `Begin Celebration <i class="fa-solid fa-arrow-right"></i>`;
+            `Begin Celebration <i class="fa-solid fa-arrow-right"></i>`;
 
-        startBtn.disabled=false;
+        startBtn.disabled = false;
 
-    },1200);
+    }, 1200);
 
 }
 
-playMusicBtn.addEventListener("click",()=>{
 
-    musicModal.style.display="none";
+// ==========================================================
+// Music Buttons
+// ==========================================================
 
-    alert("🎵 Music feature will be added in Part-3.");
+playMusicBtn.addEventListener("click", showCakeSection);
 
-});
+skipMusicBtn.addEventListener("click", showCakeSection);
 
-skipMusicBtn.addEventListener("click",()=>{
+function showCakeSection() {
 
-    musicModal.style.display="none";
+    musicModal.style.display = "none";
 
-    alert("🎂 Welcome! Cake screen will be added in Part-3.");
+    welcomeContainer.style.display = "none";
 
-});
-/* ==========================================
-   Cake Celebration
-========================================== */
+    cakeSection.style.display = "flex";
 
-const cakeSection=document.getElementById("cakeSection");
+}
 
-const blowBtn=document.getElementById("blowBtn");
 
-const flames=document.querySelectorAll(".flame");
+// ==========================================================
+// Blow Candles
+// ==========================================================
 
-playMusicBtn.addEventListener("click",()=>{
+blowBtn.addEventListener("click", blowCandles);
 
-    musicModal.style.display="none";
+function blowCandles() {
 
-    document.querySelector(".container").style.display="none";
-
-    cakeSection.style.display="flex";
-
-});
-
-skipMusicBtn.addEventListener("click",()=>{
-
-    musicModal.style.display="none";
-
-    document.querySelector(".container").style.display="none";
-
-    cakeSection.style.display="flex";
-
-});
-
-blowBtn.addEventListener("click",()=>{
-
-    flames.forEach(candle=>{
+    flames.forEach((candle) => {
 
         candle.classList.remove("flame");
 
     });
 
-    blowBtn.innerHTML="🎉 Wish Made!";
-});
+    blowBtn.innerHTML = "🎉 Wish Made!";
+
+    blowBtn.disabled = true;
+
+}
+
+
+// ==========================================================
+// Console
+// ==========================================================
+
+console.log("🎉 Birthday Bliss Version 3.1 Loaded Successfully ❤️");
