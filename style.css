@@ -445,3 +445,275 @@ footer{
     }
 
 }
+/* ==========================================================
+   PART-2
+   PREMIUM ANIMATIONS
+========================================================== */
+
+
+/* Floating Glass Card */
+
+.container{
+
+    animation:cardFloat 5s ease-in-out infinite;
+
+}
+
+@keyframes cardFloat{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+
+/* Blur Circle Animation */
+
+.blur1{
+
+    animation:blurMove1 12s ease-in-out infinite;
+
+}
+
+.blur2{
+
+    animation:blurMove2 14s ease-in-out infinite;
+
+}
+
+.blur3{
+
+    animation:blurMove3 16s ease-in-out infinite;
+
+}
+
+@keyframes blurMove1{
+
+    50%{
+
+        transform:
+        translate(40px,40px);
+
+    }
+
+}
+
+@keyframes blurMove2{
+
+    50%{
+
+        transform:
+        translate(-30px,50px);
+
+    }
+
+}
+
+@keyframes blurMove3{
+
+    50%{
+
+        transform:
+        translateY(-40px);
+
+    }
+
+}
+
+
+/* Badge Animation */
+
+.badge{
+
+    animation:badgeGlow 2.5s infinite;
+
+}
+
+@keyframes badgeGlow{
+
+    0%{
+
+        box-shadow:0 0 0 rgba(255,95,162,.3);
+
+    }
+
+    50%{
+
+        box-shadow:0 0 25px rgba(255,95,162,.5);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 rgba(255,95,162,.3);
+
+    }
+
+}
+
+
+/* Title Fade */
+
+h1{
+
+    animation:fadeDown 1.2s ease;
+
+}
+
+.subtitle{
+
+    animation:fadeUp 1.6s ease;
+
+}
+
+.buttons{
+
+    animation:fadeUp 2s ease;
+
+}
+
+@keyframes fadeDown{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(-40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+
+/* Card Hover */
+
+.container:hover{
+
+    transform:
+    scale(1.02);
+
+    transition:.4s;
+
+}
+
+
+/* Premium Button Shine */
+
+#startBtn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+#startBtn::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:60px;
+
+    height:220%;
+
+    background:rgba(255,255,255,.35);
+
+    top:-50%;
+
+    left:-100px;
+
+    transform:rotate(25deg);
+
+    transition:.8s;
+
+}
+
+#startBtn:hover::before{
+
+    left:120%;
+
+}
+
+
+/* Footer Fade */
+
+footer{
+
+    animation:footerFade 2.5s ease;
+
+}
+
+@keyframes footerFade{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+
+/* Smooth Selection */
+
+::selection{
+
+    background:#ff5fa2;
+
+    color:white;
+
+}
