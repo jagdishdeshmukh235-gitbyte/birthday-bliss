@@ -7,8 +7,9 @@
 // Dynamic Name
 // ==========================================================
 
-const personName = "Friend";
+const params = new URLSearchParams(window.location.search);
 
+const personName = (params.get("name") || "").trim() || "Friend";
 // Welcome Screen
 document.getElementById("personName").textContent = personName;
 
@@ -55,6 +56,20 @@ const giftMessage = document.getElementById("giftMessage");
 const finalScreen=document.getElementById("finalScreen");
 
 const finalName=document.getElementById("finalName");
+
+const musicToggle=document.getElementById("musicToggle");
+
+const musicRestart=document.getElementById("musicRestart");
+
+const gallery=document.getElementById("memoryGallery");
+
+const galleryImage=document.getElementById("galleryImage");
+
+const galleryCaption=document.getElementById("galleryCaption");
+
+const progressBar = document.getElementById("memoryProgress");
+
+const memoryCount = document.getElementById("memoryCount");
 
 const wishPersonName = document.getElementById("wishPersonName");
 
@@ -406,59 +421,37 @@ function startBalloons(){
    Gift Box Click
 ========================================================== */
 
+/* ==========================================================
+   Gift Box Click
+========================================================== */
+
 giftBox.addEventListener("click", () => {
 
     // Gift Box Animation
     giftBox.style.transform =
-    "translateX(-50%) scale(.8) rotate(-15deg)";
+        "translateX(-50%) scale(0.8) rotate(-15deg)";
 
     // Show Gift Message
     giftMessage.classList.add("show");
 
     // Heart Explosion
-    for(let i = 0; i < 25; i++){
+    for (let i = 0; i < 25; i++) {
 
         confetti({
-
             particleCount: 1,
-
             shapes: ["heart"],
-
             spread: 360,
-
             startVelocity: 25,
-
-            origin:{
-
-                x: .5,
-
-                y: .8
-
+            origin: {
+                x: 0.5,
+                y: 0.8
             }
-
         });
 
     }
 
-    giftMessage.classList.remove("show");
-    finalScreen.style.display = "flex";
-
-    // ⏳ 4 seconds baad Final Screen
-   setTimeout(() => {
-
-    const fireworksSection = document.getElementById("fireworksSection");
-
-    fadeMusic();
-
-    fireworksSection.style.display = "none";
-
-    // ⭐ Start Sparkles
-    startGoldenSparkles();
-
-}, 4000);
-
 });
-function fadeMusic() {
+function fadeMusic(){
 
     const fade = setInterval(() => {
 
@@ -469,6 +462,10 @@ function fadeMusic() {
         }else{
 
             bgMusic.pause();
+
+            bgMusic.volume = 1;
+
+            musicToggle.innerHTML = "🔇";
 
             clearInterval(fade);
 
@@ -508,6 +505,11 @@ function startGoldenSparkles() {
         });
 
     }, 250);
+    function stopGoldenSparkles(){
+
+    clearInterval(sparkleInterval);
+
+}
 
     setTimeout(() => {
 
@@ -516,3 +518,275 @@ function startGoldenSparkles() {
     }, 8000);
 
 }
+const heartsContainer=document.getElementById("floatingHearts");
+
+let heartInterval;
+
+function startFloatingHearts(){
+
+    if(heartInterval) return;
+
+    const emojis=["❤️","💖","💕","💗","💝"];
+
+    heartInterval=setInterval(()=>{
+
+        const heart=document.createElement("div");
+
+        heart.className="heart";
+
+        heart.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+        heart.style.left=Math.random()*100+"%";
+
+        heart.style.animationDuration=(6+Math.random()*5)+"s";
+
+        heart.style.fontSize=(18+Math.random()*24)+"px";
+
+        heartsContainer.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),11000);
+
+    },500);
+
+}
+function stopFloatingHearts(){
+
+    clearInterval(heartInterval);
+
+    heartInterval = null;
+
+    heartsContainer.innerHTML = "";
+
+}
+const mouseGlow=document.getElementById("mouseGlow");
+
+document.addEventListener("mousemove",(e)=>{
+
+    if(finalScreen.style.display==="flex"){
+
+        mouseGlow.style.opacity="1";
+
+        mouseGlow.style.left=e.clientX+"px";
+
+        mouseGlow.style.top=e.clientY+"px";
+
+    }
+
+});
+let glowTimer;
+
+document.addEventListener("mousemove",(e)=>{
+
+    if(finalScreen.style.display==="flex"){
+
+        mouseGlow.style.opacity="1";
+
+        mouseGlow.style.left=e.clientX+"px";
+
+        mouseGlow.style.top=e.clientY+"px";
+
+        clearTimeout(glowTimer);
+
+        glowTimer=setTimeout(()=>{
+
+            mouseGlow.style.opacity="0";
+
+        },1200);
+
+    }
+
+});
+musicToggle.addEventListener("click", () => {
+
+    bgMusic.muted = !bgMusic.muted;
+
+    musicToggle.innerHTML = bgMusic.muted ? "🔇" : "🔊";
+
+});
+musicRestart.addEventListener("click", () => {
+
+    bgMusic.currentTime = 0;
+
+    bgMusic.muted = false;
+
+    musicToggle.innerHTML = "🔊";
+
+    bgMusic.play();
+
+});
+document.addEventListener("visibilitychange",()=>{
+
+    if(document.hidden){
+
+        bgMusic.pause();
+
+    }else{
+
+        if(!bgMusic.muted){
+
+            bgMusic.play().catch(()=>{});
+
+        }
+
+    }
+
+});
+const memories=[
+    
+
+{
+
+image:"assets/images/photo1.jpg",
+
+caption:"The day that brought endless smiles ❤️"
+
+},
+
+{
+
+image:"assets/images/photo2.jpg",
+
+caption:"A memory we'll cherish forever ✨"
+
+},
+
+{
+
+image:"assets/images/photo3.jpg",
+
+caption:"Happiness looks beautiful on you 😊"
+
+},
+
+{
+
+image:"assets/images/photo4.jpg",
+
+caption:"Every picture tells a story 💖"
+
+},
+
+{
+
+image:"assets/images/photo5.jpg",
+
+caption:"Wishing you endless happiness 🎂"
+
+}
+];
+memories.forEach(memory => {
+
+    const img = new Image();
+
+    img.src = memory.image;
+
+});
+let galleryIndex=0;
+function startMemoryGallery(){
+
+    galleryIndex = 0;
+
+    gallery.style.display = "flex";
+
+    showMemory();
+
+}
+function showMemory() {
+
+    galleryImage.style.opacity = 0;
+
+    setTimeout(() => {
+
+        galleryImage.src = memories[galleryIndex].image;
+
+        galleryCaption.textContent =
+            memories[galleryIndex].caption;
+
+        memoryCount.textContent =
+            `${galleryIndex + 1} / ${memories.length}`;
+
+        progressBar.style.width =
+            `${((galleryIndex + 1) / memories.length) * 100}%`;
+
+        galleryImage.onload = () => {
+            galleryImage.style.opacity = 1;
+        };
+
+        if (galleryIndex === memories.length - 1) {
+
+            setTimeout(() => {
+
+                gallery.style.display = "none";
+                finalScreen.style.display = "flex";
+
+                startGoldenSparkles();
+                startFloatingHearts();
+
+            }, 3500);
+
+            return;
+        }
+
+        setTimeout(() => {
+
+            galleryIndex++;
+            showMemory();
+
+        }, 3500);
+
+    }, 300);
+
+}
+/* ==========================================
+   Premium Loader
+========================================== */
+
+const loader = document.getElementById("loader");
+const loaderProgress = document.getElementById("loaderProgress");
+
+function startLoader(){
+
+    let progress = 0;
+
+    const timer = setInterval(() => {
+
+        progress++;
+
+        loaderProgress.style.width = progress + "%";
+
+        if(progress >= 100){
+
+            clearInterval(timer);
+
+            loader.style.opacity = "0";
+
+            setTimeout(() => {
+
+                loader.style.display = "none";
+
+            },800);
+
+        }
+
+    },20);
+
+}
+
+window.addEventListener("load", startLoader);
+const continueGallery =
+document.getElementById("continueGallery");
+
+continueGallery.addEventListener("click",()=>{
+
+    giftMessage.classList.remove("show");
+
+    const fireworksSection =
+    document.getElementById("fireworksSection");
+
+    fadeMusic();
+
+    fireworksSection.style.display="none";
+
+    startMemoryGallery();
+
+});

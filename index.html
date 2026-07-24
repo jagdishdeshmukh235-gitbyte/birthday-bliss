@@ -26,6 +26,29 @@
 </head>
 
 <body>
+    <!-- ==========================================
+     Premium Loader
+========================================== -->
+
+<div id="loader">
+
+    <div class="loader-content">
+
+        <h1>🎂 Birthday Bliss</h1>
+
+        <div class="loader-heart">❤️</div>
+
+        <p>Preparing Your Surprise...</p>
+
+        <div class="loader-bar">
+
+            <div class="loader-progress" id="loaderProgress"></div>
+
+        </div>
+
+    </div>
+
+</div>
 
     <!-- Background -->
     <div class="gradient-bg"></div>
@@ -233,33 +256,80 @@
 
     <div class="gift-body">🎁</div>
 
-</div><div class="gift-message" id="giftMessage">
+</div> <!-- ⭐ Ye line add karo -->
+
+<!-- ==========================================
+     Gift Message
+========================================== -->
+
+<div class="gift-message" id="giftMessage">
 
     <h2>💖 A Special Gift For You 💖</h2>
 
     <p>
 
-        May your life always be filled with happiness,
-        love,
-        success,
-        and beautiful memories.
+        On your special day, I wish you endless happiness,
+        unconditional love, great success, good health,
+        and beautiful memories that stay with you forever.
 
         <br><br>
 
-        🎂 Happy Birthday! 🎂
+        May every dream you have come true,
+        every smile become brighter,
+        and every moment of your life be filled with joy.
+
+        <br><br>
+
+        🌸 Stay blessed, keep smiling, and always be happy. 🌸
+
+        <br><br>
+
+        🎂 Happy Birthday! 🎂 ❤️
 
     </p>
 
+
+    <button id="continueGallery" class="gallery-btn">
+    ✨ Continue to Memories ✨
+</button>
+
+
 </div>
-<div class="gift-message" id="giftMessage">
 
-...
+</section> 
 
-</div>
+<section class="memory-gallery" id="memoryGallery">
 
-</section> <!-- Fireworks Section End -->
+    <h2>📸 Beautiful Memories</h2>
+
+    <div class="gallery-container">
+
+        <img id="galleryImage" src="assets/images/photo1.jpg" alt="Memory">
+
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="memory-progress">
+
+        <div class="memory-progress-bar" id="memoryProgress"></div>
+
+    </div>
+
+    <!-- Memory Counter -->
+    <p class="memory-count" id="memoryCount">1 / 5</p>
+
+    <!-- Caption -->
+    <p id="galleryCaption">Every memory with you is special ❤️</p>
+
+</section><!-- Fireworks Section End -->
 
 <section class="final-screen" id="finalScreen">
+
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="aurora"></div>
+
+    <div class="mouse-glow" id="mouseGlow"></div>
 
     <div class="final-card">
 
@@ -288,10 +358,21 @@
     </div>
 
 </section>
+<div class="music-controls">
 
+    <button id="musicToggle" title="Mute / Unmute">
 
-</section>
+        🔊
 
+    </button>
+
+    <button id="musicRestart" title="Restart Music">
+
+        🔄
+
+    </button>
+
+</div>
 <!-- ==========================================================
      Background Music
 ========================================================== -->
