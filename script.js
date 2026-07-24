@@ -783,7 +783,7 @@ continueGallery.addEventListener("click",()=>{
     const fireworksSection =
     document.getElementById("fireworksSection");
 
-    fadeMusic();
+    // fadeMusic();
 
     fireworksSection.style.display="none";
 
