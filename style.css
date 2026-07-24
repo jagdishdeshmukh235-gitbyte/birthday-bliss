@@ -1135,7 +1135,7 @@ footer{
 
     position:relative;
 
-    width:220px;
+    width:min(90%,220px);
 
     margin:auto;
 
@@ -2538,5 +2538,26 @@ body{
 #galleryCaption{
 
     transition:opacity .8s ease;
+
+}
+/* ==========================
+   MOBILE (≤768px)
+========================== */
+
+@media (max-width:768px){
+
+}
+/* ==========================
+   SMALL MOBILE (≤480px)
+========================== */
+
+@media (max-width:480px){
+
+}
+/* ==========================
+   LARGE DESKTOP
+========================== */
+
+@media (min-width:1400px){
 
 }
