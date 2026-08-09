@@ -132,9 +132,6 @@ playMusicBtn.addEventListener("click", () => {
     showCake();
 
 });
-
-skipMusicBtn.addEventListener("click", showCake);
-
 function showCake() {
 
     musicModal.style.display = "none";
